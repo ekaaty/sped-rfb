@@ -1,0 +1,65 @@
+{
+  "version": 10,
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Default Config",
+      "description": "Default build config using Ninja generator",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CPACK_PACKAGING_INSTALL_PREFIX": "/usr"
+      }
+    }
+  ],
+  "packagePresets": [
+    {
+      "name": "source",
+      "displayName": "Source Code",
+      "description": "Builds the independent source artifacts",
+      "configurePreset": "default",
+      "configFile": "CPackSourceConfig.cmake",
+      "generators": ["TGZ", "TXZ", "ZIP"]
+    },
+    {
+      "name": "source/rpm",
+      "displayName": "Source RPM (SRPM)",
+      "description": "Builds the independent SRPM",
+      "configurePreset": "default",
+      "configFile": "CPackSourceConfig.cmake",
+      "generators": ["RPM"]
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "copr",
+      "displayName": "COPR Packaging Workflow",
+      "description": "Generates only the SRPM for COPR build",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "default"
+        },
+        {
+          "type": "package",
+          "name": "source/rpm"
+        }
+      ]
+    },
+    {
+      "name": "release",
+      "displayName": "Release Packaging Workflow",
+      "description": "Generates source code archives (tarballs and zip)",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "default"
+        },
+        {
+          "type": "package",
+          "name": "source"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ecd-contabil
+Upstream-Contact: Receita Federal do Brasil <faleconosco.sped@rfb.gov.br>
+Source: https://www.gov.br/sped/pt-br
+
+Files: *
+Copyright: 2007-2026 Receita Federal do Brasil / SERPRO
+License: LicenseRef-GovBR-RFB
+ Este produto foi desenvolvido pelo SERPRO sob responsabilidade da
+ Coordenação-Geral de Tecnologia da Informação e da Coordenação-
+ Geral de Fiscalização.
+ .
+ O SPED (Sistema Público de Escrituração Digital) e os seus Programas Validador
+ e Assinador (PVA) são distribuídos pela Receita Federal do Brasil sob Termos de
+ Uso de Licença Proprietária Gratuita (Freeware).
+ .
+ Principais Condições de Uso (Termo da Receita Federal):
+  * Propriedade Intelectual: O software e seus direitos autorais pertencem
+    exclusivamente à União Federal / Receita Federal do Brasil.
+  * Uso e Gratuidade: O uso é gratuito e concedido aos contribuintes e
+    contadores unicamente para cumprimento de obrigações tributárias e fiscais.
+  * Restrições de Modificação: É expressamente vedada a engenharia reversa,
+    descompilação, alteração do código-fonte ou qualquer tipo de modificação no
+    executável.
+  * Comercialização: É proibida a venda, aluguel ou exploração comercial do
+    software PVA em si (apenas os serviços de consultoria/sistemas correlatos
+    podem ser comercializados por terceiros).
+  * Distribuição: A distribuição oficial do instalador é feita no formato
+    "como está" (as-is), sem garantias de suporte além dos canais oficiais do
+    portal SPED.
+
+Files: lib/flatlaf.jar lib/FastInfoset.jar lib/commons-*.jar lib/lucene-*.jar lib/poi-*.jar lib/plexus-utils.jar lib/maven-artifact.jar
+Copyright: The Apache Software Foundation / FormDev Software GmbH / Outros
+License: Apache-2.0
+
+Files: lib/jakarta.annotation-api.jar lib/jakarta.mail-api.jar lib/ha-api.jar
+Copyright: Eclipse Foundation / Oracle e/ou suas afiliadas
+License: EPL-2.0
+
+Files: lib/activation.jar
+Copyright: Oracle e/ou suas afiliadas
+License: CDDL-1.0
+
+Files: lib/mimepull.jar lib/streambuffer.jar lib/jaxws-rt.jar lib/jakarta.activation-api.jar lib/jakarta.xml.*.jar lib/management-api.jar lib/gmbal-api-only.jar lib/stax-ex.jar
+Copyright: Oracle e/ou suas afiliadas
+License: EDL-1.0 or BSD-3-Clause
+
+Files: lib/castor-core.jar lib/castor-xml.jar
+Copyright: 1999-2004 Intalio Inc. e outros
+License: BSD-Style-Castor
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+     http://www.apache.org/licenses/LICENSE-2.0
+ .
+ On Debian systems, the complete text of the Apache License Version 2.0
+ can be found in `/usr/share/common-licenses/Apache-2.0'.
+
+License: EPL-2.0
+ This program and the accompanying materials are made available under the
+ terms of the Eclipse Public License v2.0 which accompanies this distribution.
+ .
+ Accompanying code is available at https://www.eclipse.org/legal/epl-2.0/
+
+License: CDDL-1.0
+ The contents of this file are subject to the terms of the Common Development
+ and Distribution License Version 1.0 (the "License").
+
+License: EDL-1.0
+ This program and the accompanying materials are made available under the
+ terms of the Eclipse Distribution License v. 1.0, which is available at
+ http://www.eclipse.org/org/documents/edl-v10.php.
+
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+  * Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from this
+    software without specific prior written permission.
+
+License: BSD-Style-Castor
+ Redistribution and use of this software and associated documentation
+ ("Software"), with or without modification, are permitted provided
+ that the conditions of the Castor License are met.

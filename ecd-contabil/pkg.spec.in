@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026 Christian Tosta
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+%global debug_package %{nil}
+%global source_date_epoch_from_changelog 0
+%global prefix @APP_PREFIX@
+
+%define _build_id_links none
+%global _cmake_generator Ninja
+%define build_cflags %{nil}
+%define build_cxxflags %{nil}
+
+%global pkg_name    @PACKAGE_NAME@
+%global pkg_version @PACKAGE_VERSION@
+%global pkg_release @PACKAGE_RELEASE@
+
+%global appid       @APP_ID@
+%global appname     @SRC_PROG@
+%global appdir      @APP_DIR@
+%global appexec     @APP_EXEC@
+
+Name:               %{pkg_name}
+Version:            %{pkg_version}
+Release:            %{pkg_release}%{?dist}
+Summary:            @PACKAGE_SUMMARY@
+License:            @PACKAGE_LICENSE@
+URL:                @PACKAGE_URL@
+
+Source0:            %{pkg_name}-%{pkg_version}.tar.gz
+
+AutoReq:            no
+BuildArch:          @PACKAGE_ARCH@
+BuildRequires:      cmake
+BuildRequires:      ninja-build
+
+Conflicts:          mariadb-server
+Obsoletes:          sped-contabil < %{version}
+
+Provides:           SPED(ECD) = %{version}
+Provides:           SPED(Contabil) = %{version}
+Provides:           SPED(Contabil-ECD) = %{version}
+Provides:           bundled(jre)
+
+Requires:           desktop-file-utils
+Requires:           ms-core-arial-fonts
+Requires:           libnsl(x86-32)
+Requires:           libxcrypt-compat(x86-32)
+
+%description
+@PACKAGE_DESCRIPTION@
+
+%prep
+%autosetup -p1
+
+%if 0%{?fedora} || 0%{?rhel} >= 10
+%conf
+%cmake  \
+  -DCMAKE_INSTALL_PREFIX=%{prefix}
+%endif
+
+%build
+%if 0%{?rhel} && 0%{?rhel} < 10
+  %cmake  \
+  -DCMAKE_INSTALL_PREFIX=%{prefix}
+%endif
+%cmake_build
+
+%install
+%cmake_install
+
+%{__mkdir_p} %{buildroot}%{_bindir}/
+%{__ln} -snf ../..%{prefix}/%{appdir}/%{appname} %{buildroot}%{_bindir}/%{appexec}
+
+
+%files
+%license COPYRIGHT
+%{_bindir}/%{appexec}
+%{_datadir}/applications/%{appid}.desktop
+%{_datadir}/icons/hicolor/scalable/apps/%{appid}.svg
+%{prefix}/%{appdir}/
+
+%post
+if [ $1 -ge 1 ]; then
+  if ! getent group | grep -q "^sped:"; then
+    groupadd --system --force sped >/dev/null 2>&1 || :
+  fi
+
+  chown -R root:sped %{prefix}/%{appdir}
+  chmod -R g+rwx %{prefix}/%{appdir}
+
+  update-desktop-database || :
+fi
+
+%postun
+if [ $1 -eq 0 ]; then
+  rm -rf %{prefix}/%{appdir} > /dev/null 2>&1
+fi
+
+%changelog
+@CPACK_RPM_CHANGELOG@

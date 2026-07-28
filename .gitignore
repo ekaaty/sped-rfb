@@ -1,0 +1,35 @@
+# CMake Build Trees & Artifacts
+build/
+artifacts/
+_deps/
+dist/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+!.copr/
+!.copr/Makefile
+compile_commands.json
+*.cmake.style
+
+# CPack & Packaging Outputs
+*.tar.gz
+*.tar.xz
+*.zip
+*.rpm
+*.srpm
+_CPack_Packages/
+CPackConfig.cmake
+CPackSourceConfig.cmake
+
+# Runtime Cache / Downloads
+.cache/
+downloads/
+
+# IDE & Editor Debris
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store

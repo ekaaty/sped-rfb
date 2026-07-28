@@ -1,0 +1,124 @@
+{
+  "package": {
+    "name": "sped-efd-icms-ipi",
+    "version": "6.1.1",
+    "release": "1",
+    "arch": "x86_64",
+    "summary": "Brazilian SPED Fiscal (ICMS/IPI) generator",
+    "license": "LicenseRef-GovBR-RFB AND Apache-2.0 AND EPL-2.0 AND CDDL-1.0",
+    "url": "https://www.gov.br/sped/pt-br",
+    "vendor": "br.gov.serpro",
+    "description": [
+      "This package provides the generator for the Digital Tax Bookkeeping\n",
+      "of taxes levied on Revenue (EFD ICMS/IPI) and is part of the\n",
+      "Brazilian Public Digital Bookkeeping System (SPED)."
+    ],
+    "apps": [
+      {
+        "id": "br.gov.serpro.sped.fiscalpva",
+        "name": "SPED EFD ICMS/IPI",
+        "categories": "Office;Finance",
+        "path": "${package.vendor}/sped/fiscal",
+        "exec": "fiscalpva",
+        "icon": "${this.id}.svg",
+        "keywords": "sped;fiscal;icms;ipi;imposto;receita;",
+        "wmclass": "install4j-br-gov-serpro-sped-fiscalpva-fronteira-ppgd-PgdApp",
+        "comment": {
+          "en": "Validator and Signer Program (PVA) for EFD ICMS/IPI",
+          "pt_BR": "Programa Validador e Assinador (PVA) para EFD ICMS/IPI"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "name": "SpedEFD",
+        "baseurl": "https://servicos.receita.fazenda.gov.br",
+        "urlpath": "/publico/programas/Sped/SpedFiscal",
+        "file": "${this.name}_linux_${package.arch}-${package.version}.sh",
+        "type": "install4j",
+        "program": "SpedEFD",
+        "extract_cmd": [
+          "${this.file}",
+          "-q",
+          "-overwrite",
+          "-varfile",
+          "${this.response_file.name}"
+        ],
+        "response_file": {
+          "name": "response.varfile",
+          "content": [
+            "createDesktopLinkAction$Boolean=false",
+            "executeLauncherAction$Boolean=false",
+            "sys.adminRights$Boolean=false"
+          ]
+        },
+        "config_files": [
+          {
+            "name": "pref_jre.cfg",
+            "type": "pathinfo",
+            "path": ".install4j",
+            "content": "${prefix}/${apps[0].path}/jre"
+          }
+        ],
+        "cleanup_files": [
+          "*IPI.desktop",
+          ".install4j/autoUninstall.1",
+          ".install4j/files.log",
+          ".install4j/inst_jre.cfg",
+          ".install4j/install.prop",
+          ".install4j/install4j_*.desktop",
+          ".install4j/installation.log",
+          ".install4j/response.varfile",
+          ".install4j/uninstall.png",
+          "after_install.sh",
+          "uninstall"
+        ]
+      }
+    ]
+  },
+  "packagers": {
+    "ekaaty": "Ekaaty CI-CD Pipeline <packaging@ekaaty.com>"
+  },
+  "changelog": [
+    ["20260728", "ekaaty", "6.1.1-1"],
+    ["20260713", "ekaaty", "6.1.0-1"],
+    ["20260421", "ekaaty", "6.0.3-1"],
+    ["20260115", "ekaaty", "6.0.2-1"],
+    ["20250506", "ekaaty", "5.0.2-1"],
+    ["20250206", "ekaaty", "5.0.0-1"],
+    ["20241023", "ekaaty", "4.0.7-1"],
+    ["20240131", "ekaaty", "4.0.0-1"],
+    ["20230718", "ekaaty", "3.0.6-1"],
+    ["20230314", "ekaaty", "3.0.4-1"],
+    ["20230214", "ekaaty", "3.0.3-1"],
+    ["20230125", "ekaaty", "3.0.2-1"],
+    ["20230103", "ekaaty", "3.0.1-1"],
+    ["20221126", "ekaaty", "2.8.6-1"],
+    ["20220729", "ekaaty", "2.8.5-1"],
+    ["20220407", "ekaaty", "2.8.4-1"],
+    ["20220323", "ekaaty", "2.8.3-1"],
+    ["20220217", "ekaaty", "2.8.2-1"],
+    ["20220104", "ekaaty", "2.8.1-1"],
+    ["20211203", "ekaaty", "2.8.0-1"],
+    ["20210917", "ekaaty", "2.7.2-1"],
+    ["20210503", "ekaaty", "2.7.1-1"],
+    ["20201204", "ekaaty", "2.7.0-1"],
+    ["20201204", "ekaaty", "2.6.9-1"],
+    ["20200723", "ekaaty", "2.6.8-1"],
+    ["20200415", "ekaaty", "2.6.7-1"],
+    ["20200207", "ekaaty", "2.6.6-1"],
+    ["20200204", "ekaaty", "2.6.5-1"],
+    ["20200114", "ekaaty", "2.6.4-1"],
+    ["20191227", "ekaaty", "2.6.2-1"],
+    ["20191106", "ekaaty", "2.6.0-1"],
+    ["20190528", "ekaaty", "2.5.2-1"],
+    ["20190124", "ekaaty", "2.5.1-1"],
+    ["20190111", "ekaaty", "2.5.0-1"],
+    ["20180917", "ekaaty", "2.4.4-1"],
+    ["20180308", "ekaaty", "2.4.3-1"],
+    ["20180209", "ekaaty", "2.4.2-1"],
+    ["20180115", "ekaaty", "2.4.1-1"],
+    ["20170503", "ekaaty", "2.3.4-1"],
+    ["20170210", "ekaaty", "2.3.3-1"]
+  ]
+}

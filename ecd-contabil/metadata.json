@@ -1,0 +1,103 @@
+{
+  "package": {
+    "name": "sped-ecd-contabil",
+    "version": "10.4.1",
+    "release": "1",
+    "arch": "x86_64",
+    "summary": "Brazilian Digital Accouting Bookkeeping (ECD) Validator",
+    "license": "LicenseRef-GovBR-RFB AND Apache-2.0 AND EPL-2.0 AND CDDL-1.0",
+    "url": "https://www.gov.br/sped/pt-br",
+    "vendor": "br.gov.serpro",
+    "description": [
+      "This package provides the SPED validator for Digital\n",
+      "Accounting Bookkeeping (ECD) and is part of the Brazilian\n",
+      "Public Digital Bookkeeping System (SPED)."
+    ],
+    "apps": [
+      {
+        "id": "br.gov.serpro.sped.contabilpva",
+        "name": "SPED ECD Contabil",
+        "categories": "Office;Finance",
+        "path": "${package.vendor}/sped/contabil",
+        "exec": "contabilpva",
+        "icon": "${this.id}.svg",
+        "keywords": "sped;ecd;contabil;imposto;receita;",
+        "wmclass": "install4j-br-gov-serpro-sped-contabil-pva-fronteira-ppgd-PgdApp",
+        "comment": {
+          "en": "Validator and Signer Program (PVA) for Bookkeeping ECD",
+          "pt_BR": "Programa Validador e Assinador (PVA) para ECD Contábil"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "name": "SpedContabil",
+        "baseurl": "https://servicos.receita.fazenda.gov.br",
+        "urlpath": "/publico/programas/Sped/SpedContabil",
+        "file": "${this.name}_linux_${package.arch}-${package.version}.sh",
+        "type": "install4j",
+        "program": "SpedContabil",
+        "extract_cmd": [
+          "${this.file}",
+          "-q",
+          "-overwrite",
+          "-varfile",
+          "${this.response_file.name}"
+        ],
+        "response_file": {
+          "name": "response.varfile",
+          "content": [
+            "createDesktopLinkAction$Boolean=false",
+            "executeLauncherAction$Boolean=false",
+            "sys.adminRights$Boolean=false"
+          ]
+        },
+        "config_files": [
+          {
+            "name": "pref_jre.cfg",
+            "type": "pathinfo",
+            "path": ".install4j",
+            "content": "${prefix}/${apps[0].path}/jre"
+          }
+        ],
+        "cleanup_files": [
+          "*IPI.desktop",
+          ".install4j/autoUninstall.1",
+          ".install4j/files.log",
+          ".install4j/inst_jre.cfg",
+          ".install4j/install.prop",
+          ".install4j/install4j_*.desktop",
+          ".install4j/installation.log",
+          ".install4j/response.varfile",
+          ".install4j/uninstall.png",
+          "after_install.sh",
+          "uninstall"
+        ]
+      }
+    ]
+  },
+  "packagers": {
+    "ekaaty": "Ekaaty CI-CD Pipeline <packaging@ekaaty.com>"
+  },
+  "changelog": [
+    ["20260714", "ekaaty", "10.4.1-1"],
+    ["20260421", "ekaaty", "10.3.5-1"],
+    ["20241024", "ekaaty", "10.2.2-1"],
+    ["20230718", "ekaaty", "10.1.8-1"],
+    ["20230103", "ekaaty", "10.1.0-1"],
+    ["20221003", "ekaaty", "10.0.2-1"],
+    ["20220830", "ekaaty", "10.0.1-1"],
+    ["20220817", "ekaaty", "10.0.0-1"],
+    ["20220622", "ekaaty", "9.0.4-1"],
+    ["20220407", "ekaaty", "9.0.1-1"],
+    ["20220217", "ekaaty", "9.0.0-1"],
+    ["20211204", "ekaaty", "8.0.9-1"],
+    ["20210917", "ekaaty", "8.0.8-1"],
+    ["20210402", "ekaaty", "8.0.3-1"],
+    ["20201204", "ekaaty", "7.0.9-1"],
+    ["20200723", "ekaaty", "7.0.6-1"],
+    ["20200512", "ekaaty", "7.0.2-1"],
+    ["20190528", "ekaaty", "6.0.5-1"],
+    ["20171027", "ekaaty", "4.0.7-1"]
+  ]
+}
