@@ -1,7 +1,7 @@
 {
   "package": {
     "name": "sped-ecf-irpj",
-    "version": "12.2.1",
+    "version": "12.2.2",
     "release": "1",
     "arch": "x86_64",
     "summary": "Brazilian SPED ECF/IRPJ validator",
@@ -80,7 +80,8 @@
     "ekaaty": "Ekaaty CI-CD Pipeline <packaging@ekaaty.com>"
   },
   "changelog": [
-    ["20260728", "ekaaty", "12.2.1-1"],
+    ["20260728", "ekaaty", "12.2.2-1"],
+    ["20260724", "ekaaty", "12.2.1-1"],
     ["20260714", "ekaaty", "12.1.7-1"],
     ["20260421", "ekaaty", "12.0.3-1"],
     ["20241025", "ekaaty", "10.0.13-1"],
