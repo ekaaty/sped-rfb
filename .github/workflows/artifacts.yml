@@ -1,0 +1,22 @@
+name: Export SPED Artifacts
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  build-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate JSON
+        run: |
+          python3 .github/scripts/check-version.py --json > sped-versions.json
+
+      - name: Upload Public Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: sped-versions
+          path: sped-versions.json
+          retention-days: 7

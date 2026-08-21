@@ -1,0 +1,46 @@
+name: SPED Constant Integration Workflow
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-update:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module:
+          - ecd-contabil
+          - ecf-irpj
+          - efd-pis-cofins
+          - efd-icms-ipi
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+
+      - name: Fetch Current Version
+        id: fetch
+        uses: ./.github/actions/sped-version
+        with:
+          module: ${{ matrix.module }}
+
+      - name: Update Metadata File
+        run: |
+          python3 .github/scripts/update-metadata.py \
+            "${{ matrix.module }}" \
+            "${{ steps.fetch.outputs.version }}"
+
+      - name: Commit and Push Changes
+        run: |
+          git config user.name "Ekaaty CI-CD Pipeline"
+          git config user.email "packaging@ekaaty.com"
+          git add "${{ matrix.module }}/metadata.json"
+          git diff --cached --quiet || \
+            git commit -m \
+              "chore(${{ matrix.module }}): bump version to ${{ steps.fetch.outputs.version }}"
+          git push

@@ -1,0 +1,18 @@
+name: "Get SPED REST API Version"
+description: "Consumes the gov.br internal JSON API to extract module version"
+inputs:
+  module:
+    description: "The module identifier"
+    required: true
+    default: "efd-icms-ipi"
+outputs:
+  version:
+    description: "The version number found within API"
+    value: ${{ steps.run_script.outputs.VERSION }}
+runs:
+  using: "composite"
+  steps:
+    - name: Execute API Sped Query
+      id: run_script
+      run: python3 .github/scripts/check-version.py "${{ inputs.module }}"
+      shell: bash
