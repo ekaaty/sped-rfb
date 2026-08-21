@@ -40,7 +40,9 @@ jobs:
           git config user.name "Ekaaty CI-CD Pipeline"
           git config user.email "packaging@ekaaty.com"
           git add "${{ matrix.module }}/metadata.json"
-          git diff --cached --quiet || \
+          if ! git diff --cached --quiet; then
             git commit -m \
               "chore(${{ matrix.module }}): bump version to ${{ steps.fetch.outputs.version }}"
-          git push
+            git tag -f "copr-build-${{ matrix.module }}"
+            git push origin HEAD --tags --force
+          fi
